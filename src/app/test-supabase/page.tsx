@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase/client";
+import { getSupabaseClient } from "../lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 export default function TestSupabase() {
   const [message, setMessage] = useState("Connecting...");
 
   useEffect(() => {
     async function test() {
+      const supabase = getSupabaseClient();
       const { data, error } = await supabase.from("orders").select("*");
       
       if (error) {

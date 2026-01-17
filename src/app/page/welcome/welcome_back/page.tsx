@@ -5,7 +5,9 @@ import Link from "next/link";
 import Navbar1 from "../../../components/Navbar1";
 import Footer from "../../../components/Footer";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 export default function WelcomePage() {
   const { user } = useAuth();
@@ -16,6 +18,7 @@ export default function WelcomePage() {
       if (!user) return;
 
       try {
+        const supabase = getSupabaseClient();
         // Try to get full_name from users table
         const { data: userData } = await supabase
           .from("users")

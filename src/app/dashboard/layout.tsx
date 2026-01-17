@@ -5,7 +5,10 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, UtensilsCrossed, ShoppingBag, Settings } from "lucide-react";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+// Prevent static prerendering for dashboard pages
+export const dynamic = "force-dynamic";
 
 // --- 1. Define the NavItem component ---
 interface NavItemProps {
@@ -46,6 +49,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       try {
         // Try to get from users table
+        const supabase = getSupabaseClient();
         const { data: userData } = await supabase
           .from("users")
           .select("profile_image_url")

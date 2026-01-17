@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 const RegisterPage: React.FC = () => {
   const router = useRouter();
@@ -39,6 +41,7 @@ const RegisterPage: React.FC = () => {
 
     try {
       // Sign up the user with Supabase Auth
+      const supabase = getSupabaseClient();
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,

@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import Link from "next/link";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 export default function Login() {
   const router = useRouter();
@@ -20,6 +22,7 @@ export default function Login() {
     setError(null);
 
     try {
+      const supabase = getSupabaseClient();
       const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,

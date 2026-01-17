@@ -4,7 +4,9 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Footer from "@/app/components/Footer";
 import Navbar1 from "@/app/components/Navbar1";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 const VerifyEmailContent: React.FC = () => {
   const router = useRouter();
@@ -31,6 +33,7 @@ const VerifyEmailContent: React.FC = () => {
     }
 
     // Listen for auth state changes
+    const supabase = getSupabaseClient();
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
@@ -48,6 +51,7 @@ const VerifyEmailContent: React.FC = () => {
 
   const getCurrentUserEmail = async () => {
     try {
+      const supabase = getSupabaseClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -72,6 +76,7 @@ const VerifyEmailContent: React.FC = () => {
     setError(null);
 
     try {
+      const supabase = getSupabaseClient();
       const { error: verifyError } = await supabase.auth.verifyOtp({
         token_hash: token,
         type: "email",
@@ -106,6 +111,7 @@ const VerifyEmailContent: React.FC = () => {
     }
 
     try {
+      const supabase = getSupabaseClient();
       // Try to get user email first
       let userEmail: string | null = email;
       if (!userEmail) {
@@ -150,6 +156,7 @@ const VerifyEmailContent: React.FC = () => {
     setMessage(null);
 
     try {
+      const supabase = getSupabaseClient();
       const {
         data: { user },
       } = await supabase.auth.getUser();

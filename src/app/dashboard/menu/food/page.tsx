@@ -5,8 +5,10 @@ import Footer from "@/app/components/Footer";
 import { Camera, Clock, Utensils, Wine, IceCream } from "lucide-react";
 import { useState, useEffect, FormEvent, ChangeEvent } from "react";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
 import { useRouter } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default function AddFoodPage() {
   const { user } = useAuth();
@@ -30,6 +32,7 @@ export default function AddFoodPage() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
+        const supabase = getSupabaseClient();
         const { data, error } = await supabase
           .from('categories')
           .select('id, name, slug')
@@ -79,6 +82,7 @@ export default function AddFoodPage() {
     setIsSubmitting(true);
 
     try {
+      const supabase = getSupabaseClient();
       console.log('Submitting form data:', {
         ...formData,
         price: parseFloat(formData.price),
@@ -157,6 +161,7 @@ export default function AddFoodPage() {
       const filePath = `${user.id}/menu-items/${fileName}`;
 
       // Upload to Supabase Storage (use avatars bucket for now, or create menu-items bucket)
+      const supabase = getSupabaseClient();
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from("avatars")
         .upload(filePath, file, {

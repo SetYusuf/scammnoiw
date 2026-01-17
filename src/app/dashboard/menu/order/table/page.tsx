@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/app/api/client';
+import { getSupabaseClient } from '@/app/api/client';
 import { Database } from '@/types/supabase';
 import { Plus, Trash2, Copy, QrCode, Loader2 } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
@@ -22,6 +22,7 @@ export default function TableManagementPage() {
   const fetchTables = async () => {
     try {
       setLoading(true);
+      const supabase = getSupabaseClient();
       const { data: { session } } = await supabase.auth.getSession();
 
       if (!session) {
@@ -54,6 +55,7 @@ export default function TableManagementPage() {
     setCreating(true);
 
     try {
+      const supabase = getSupabaseClient();
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
         router.push('/login');
@@ -90,6 +92,7 @@ export default function TableManagementPage() {
   const deleteTable = async (id: string) => {
     if (!confirm('Are you sure you want to delete this table?')) return;
     
+    const supabase = getSupabaseClient();
     const { error } = await supabase.from('tables').delete().eq('id', id);
     if (error) {
       alert('Error deleting table: ' + error.message);

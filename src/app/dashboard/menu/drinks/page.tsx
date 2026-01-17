@@ -5,7 +5,9 @@ import Footer from "@/app/components/Footer";
 import { Camera, Clock, Utensils, Wine, IceCream } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 export default function AddFoodPage() {
   const { user } = useAuth();
@@ -37,6 +39,7 @@ export default function AddFoodPage() {
     setImageUploading(true);
 
     try {
+      const supabase = getSupabaseClient();
       // Create unique filename using timestamp
       const fileExt = file.name.split(".").pop();
       const timestamp = Date.now();

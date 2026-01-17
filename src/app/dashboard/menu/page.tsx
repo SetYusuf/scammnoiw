@@ -14,7 +14,9 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+// Disable static rendering for this page
 
 interface MenuItem {
   id: string;
@@ -70,6 +72,7 @@ export default function Menu() {
       if (!user) return;
 
       try {
+        const supabase = getSupabaseClient();
         const { data: userData } = await supabase
           .from("users")
           .select("profile_image_url")
@@ -97,6 +100,7 @@ export default function Menu() {
 
       setLoading(true);
       try {
+        const supabase = getSupabaseClient();
         const { data, error } = await supabase
           .from("menu_items")
           .select(`
@@ -162,6 +166,7 @@ export default function Menu() {
 
     setDeletingId(itemId);
     try {
+      const supabase = getSupabaseClient();
       const { error } = await supabase
         .from("menu_items")
         .delete()
@@ -186,6 +191,7 @@ export default function Menu() {
     try {
       const newStatus = item.status === "available" ? "unavailable" : "available";
 
+      const supabase = getSupabaseClient();
       const { error } = await supabase
         .from("menu_items")
         .update({ status: newStatus })

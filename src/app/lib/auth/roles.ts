@@ -1,5 +1,5 @@
 import { User } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase/client";
+import { getSupabaseClient } from "@/lib/supabase/client";
 
 export type UserRole = "admin" | "customer";
 
@@ -11,6 +11,7 @@ export interface UserProfile {
 }
 
 export async function getUserProfile(user: User): Promise<UserProfile> {
+  const supabase = getSupabaseClient();
   const { data, error } = await supabase
     .from("profiles")
     .select("id, role")

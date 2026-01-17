@@ -2,7 +2,9 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '../lib/supabase/client';
+import { getSupabaseClient } from '../lib/supabase/client';
+
+export const dynamic = 'force-dynamic';
 import { ShoppingCart, Utensils } from 'lucide-react';
 
 function MenuContent() {
@@ -15,6 +17,7 @@ function MenuContent() {
     async function fetchTableInfo() {
       if (!tableId) return;
       
+      const supabase = getSupabaseClient();
       const { data, error } = await supabase
         .from('tables')
         .select('name')

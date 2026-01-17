@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
 import { useAuth } from "@/app/hooks/useAuth";
+
+export const dynamic = "force-dynamic";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -40,6 +42,7 @@ export default function ProfilePage() {
 
     setLoading(true);
     try {
+      const supabase = getSupabaseClient();
       // Get user data from users table
       const { data: userData, error: userError } = await supabase
         .from("users")
@@ -133,6 +136,7 @@ export default function ProfilePage() {
       const filePath = `${user.id}/${fileName}`; // Store in user folder
 
       // Upload to Supabase Storage
+      const supabase = getSupabaseClient();
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from("avatars")
         .upload(filePath, file, {
@@ -232,6 +236,7 @@ export default function ProfilePage() {
     setSuccess(null);
 
     try {
+      const supabase = getSupabaseClient();
       // First, try to update user profile in users table
       const { error: updateError } = await supabase
         .from("users")
@@ -293,6 +298,7 @@ export default function ProfilePage() {
     setSuccess(null);
 
     try {
+      const supabase = getSupabaseClient();
       // Update password
       const { error: passwordError } = await supabase.auth.updateUser({
         password: newPassword,

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { User } from "@supabase/supabase-js";
-import { supabase } from "src/lib/supabase/client";
+import { getSupabaseClient } from "../lib/supabase/client";
 import { getUserProfile, UserProfile, UserRole } from "../lib/auth/roles";
 
 export function useAuth() {
@@ -11,6 +11,7 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const supabase = getSupabaseClient();
     // Get initial session
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -39,6 +40,7 @@ export function useAuth() {
   }, []);
 
   const signOut = async () => {
+    const supabase = getSupabaseClient();
     await supabase.auth.signOut();
     setProfile(null);
   };

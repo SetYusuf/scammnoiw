@@ -40,7 +40,9 @@ import {
 import { Camera, Clock, Utensils, Wine, IceCream } from "lucide-react";
 import { Layer } from "recharts";
 import { useAuth } from "@/app/hooks/useAuth";
-import { supabase } from "@/app/lib/supabase/client";
+import { getSupabaseClient } from "@/app/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
 
 export default function Menu() {
   const router = useRouter();
@@ -53,6 +55,7 @@ export default function Menu() {
       if (!user) return;
 
       try {
+        const supabase = getSupabaseClient();
         const { data: userData } = await supabase
           .from("users")
           .select("profile_image_url")

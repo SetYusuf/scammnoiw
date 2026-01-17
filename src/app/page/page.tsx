@@ -3,7 +3,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Link from "next/link";
 import { useRef } from "react";
-// hi
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   const howitworkRef = useRef<HTMLDivElement | null>(null);
